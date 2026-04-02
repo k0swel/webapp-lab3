@@ -1,0 +1,27 @@
+{% extends "base/html/base.html" %}
+
+{% block title %}Главная — LAB 3{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='index/css/styles.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="index-center">
+    <div class="page-box" style="max-width: 600px; text-align: center;">
+        <h1 style="color: greenyellow;">Добро пожаловать!</h1>
+        {% if current_user.is_authenticated %}
+            <p class="mt-3" style="font-size: 1.1rem;">Вы вошли как <strong style="color: greenyellow;">{{ current_user.username }}</strong>.</p>
+        {% else %}
+            <p class="mt-3" style="font-size: 1.1rem;">Вы не авторизованы. <a href="{{ url_for('login_page') }}" style="color: greenyellow;">Войти</a></p>
+        {% endif %}
+        <hr style="border-color: greenyellow; opacity: 0.3; margin: 1.5em 0;">
+        <div class="d-flex flex-column gap-2" style="font-size: 1rem;">
+            <a href="{{ url_for('counter_page') }}" class="btn btn-outline-success">Счётчик посещений</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('secret_page') }}" class="btn btn-outline-success">Секретная страница</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

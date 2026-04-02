@@ -1,0 +1,33 @@
+{% extends "base/html/base.html" %}
+
+{% block title %}Вход — LAB 3{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:center; align-items:center; padding: 3em 1em;">
+    <div class="page-box" style="max-width: 440px; width: 100%;">
+        <h2 style="color: greenyellow; text-align: center;">Вход в систему</h2>
+        <hr style="border-color: greenyellow; opacity: 0.3; margin: 1em 0 1.5em;">
+
+        <form method="POST" action="{{ url_for('login_page', next=request.args.get('next', '')) }}">
+            <div class="mb-3">
+                <label for="username" class="form-label" style="color: white;">Логин</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary"
+                       id="username" name="username" required autocomplete="username"
+                       style="border-color: greenyellow !important;">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label" style="color: white;">Пароль</label>
+                <input type="password" class="form-control bg-dark text-white border-secondary"
+                       id="password" name="password" required autocomplete="current-password"
+                       style="border-color: greenyellow !important;">
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="remember" name="remember"
+                       style="border-color: greenyellow;">
+                <label class="form-check-label" for="remember" style="color: white;">Запомнить меня</label>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Войти</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
